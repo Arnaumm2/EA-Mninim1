@@ -1,0 +1,23 @@
+<h2>Collections</h2>
+
+<div *ngIf="loading">Loading collections...</div>
+<div *ngIf="errorMsg">{{ errorMsg }}</div>
+
+<ul *ngIf="!loading && collections.length > 0">
+  <li *ngFor="let collection of collections">
+    <strong>{{ collection.name }}</strong>
+    <div>User: {{ collection.user_id }}</div>
+    <div>Tags: {{ collection.tags.join(', ') }}</div>
+    <div>
+  Items:
+  <span *ngFor="let item of collection.items; let last = last">
+    {{ item?.profile?.name || item }}
+    <span *ngIf="!last">, </span>
+  </span>
+</div>
+  </li>
+</ul>
+
+<div *ngIf="!loading && collections.length === 0">
+  No collections found.
+</div>
